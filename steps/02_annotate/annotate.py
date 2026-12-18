@@ -120,6 +120,7 @@ def annotate(sheet_id: str, plain: bool = False):
     print("In labelme:")
     print("  Draw linestrip  (solid / dashed lines) - Edit > Shortcuts to assign Ctrl+L")
     print("  Draw polygon    (areas such as water / building)")
+    print("  Place a point   (one per stamp symbol) - press S, click the centre; Ctrl+S saves")
     print("  For text polygons, type the actual text as the label.")
     if not plain:
         print("  Clearing lines: drag a box on empty background (left->right = fully inside,")

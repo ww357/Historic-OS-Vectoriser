@@ -165,8 +165,10 @@ unet:
 # Trained as one pooled model across all annotated sheets.
 dashed:
   img_size:            512    # native patch size
-  sigma:               8      # Gaussian blur radius in pixels
-  foreground_weight:   15.0   # Loss weight for on-line pixels
+  sigma:               3      # Gaussian blur radius in pixels. OS six-inch dashed track edges sit only ~7-11 px
+                              #   apart (centre to centre) at zoom 17, so 8 (tithe maps) merged them into one band
+  foreground_weight:   30.0   # Loss weight for on-line pixels (raised from 15 because the smaller sigma
+                              #   leaves fewer on-line pixels; if training collapses to a blank map raise it)
   unfreeze_from_layer: block6a_expand_activation   # Start on Phase 2 unfreezing
   batch_size:          4
   batch_size_finetune: 2      # Phase 2 batch size; reduced to avoid OOM
@@ -317,7 +319,10 @@ autolines:
   loop_length:   60     # drop small closed loops hanging off a junction (tree symbols)
   simplify:      1.5    # Douglas-Peucker tolerance
   density_window: 25    # window for measuring local ink density
-  max_density:   0.40   # drop skeleton in areas denser than this (tree/woodland symbols); 1 = off
+  max_density:   0.45   # drop skeleton in areas denser than this (tree/woodland symbols); 1 = off
+                        #   0.40 (tithe maps) cut building outlines and road edges in OS villages; 0.45 keeps
+                        #   them (recall on the hand-drawn OS examples 0.89 -> 0.94, precision unchanged).
+                        #   Going to 0.5+ adds a lot more short clutter lines for little extra recall.
   mask_erode:    6      # pull the map-area mask in so the neatline is not traced
 
 

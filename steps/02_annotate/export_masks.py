@@ -119,7 +119,9 @@ def export_masks(sheet_id: str, line_width_override: int | None,
         label_shapes: dict[str, list] = defaultdict(list)
         for shape in shapes:
             label = shape.get("label", "").strip()
-            if label:
+            # Stamp points stay in the JSON only. Without this, a label with points but no
+            # polygon would get an empty mask and train the model on a false "nothing here".
+            if label and shape.get("shape_type") != "point":
                 label_shapes[label].append(shape)
 
         # Export one mask per unique label found in this patch

@@ -50,8 +50,16 @@ def _seg_hits_rect(a, b, r) -> bool:
     return True
 
 
+def _inside(shape, r) -> bool:
+    if shape.shape_type == "point":                  # its bounding box has no size
+        return r.contains(shape.points[0])
+    return r.contains(shape.boundingRect())
+
+
 def _touches(shape, r) -> bool:
     pts = shape.points
+    if shape.shape_type == "point":
+        return _inside(shape, r)
     if shape.shape_type in ("linestrip", "line"):
         return any(r.contains(p) for p in pts) or any(
             _seg_hits_rect(a, b, r) for a, b in zip(pts, pts[1:]))
@@ -149,8 +157,7 @@ def install() -> None:
                 if crossing:
                     hit = [s for s in self.shapes if self.isVisible(s) and _touches(s, rect)]
                 else:
-                    hit = [s for s in self.shapes
-                           if self.isVisible(s) and rect.contains(s.boundingRect())]
+                    hit = [s for s in self.shapes if self.isVisible(s) and _inside(s, rect)]
                 hit = rb["base"] + [s for s in hit if s not in rb["base"]]
                 self.selectShapes(hit)
                 self.update()

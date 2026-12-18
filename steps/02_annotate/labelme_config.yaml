@@ -26,3 +26,4 @@ keep_prev: false
 shortcuts:
   create_linestrip: "L"
   create_polygon: "P"
+  create_point: "S"      # one click per stamp symbol (Ctrl+S stays as Save)
